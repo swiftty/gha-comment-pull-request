@@ -30,7 +30,7 @@ jobs:
   preview:
     runs-on: ubuntu-latest
     steps:
-      - uses: swiftty/gha-comment-pull-request@v0.0.0
+      - uses: swiftty/gha-comment-pull-request@v0.0.1
         with:
           message: |
             ## Preview
@@ -40,7 +40,7 @@ jobs:
 ### Update the same comment on every run
 
 ```yaml
-- uses: swiftty/gha-comment-pull-request@v0.0.0
+- uses: swiftty/gha-comment-pull-request@v0.0.1
   with:
     comment-key: coverage
     message: "coverage: ${{ steps.test.outputs.coverage }}"
@@ -63,7 +63,7 @@ jobs:
   comment:
     runs-on: ubuntu-latest
     steps:
-      - uses: swiftty/gha-comment-pull-request@v0.0.0
+      - uses: swiftty/gha-comment-pull-request@v0.0.1
         with:
           pull-request-number: ${{ inputs.pull-request }}
           message: "Manual run finished."
@@ -72,7 +72,7 @@ jobs:
 ### Long body from a file
 
 ```yaml
-- uses: swiftty/gha-comment-pull-request@v0.0.0
+- uses: swiftty/gha-comment-pull-request@v0.0.1
   with:
     message-file: report.md
 ```
@@ -80,7 +80,7 @@ jobs:
 ### Attach images or videos
 
 ```yaml
-- uses: swiftty/gha-comment-pull-request@v0.0.0
+- uses: swiftty/gha-comment-pull-request@v0.0.1
   with:
     message: "Screenshots"
     attach: |
