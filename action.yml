@@ -1,0 +1,58 @@
+name: Comment Pull Request
+description: Post or update a pull request comment using the gh CLI.
+author: swiftty
+
+branding:
+  icon: message-square
+  color: blue
+
+inputs:
+  message:
+    description: Comment body to post. One of message or message-file is required.
+    required: false
+    default: ''
+  message-file:
+    description: Path to a file containing the comment body. Takes precedence over message.
+    required: false
+    default: ''
+  comment-key:
+    description: Identifier embedded in the comment body to find and update an existing comment. Leave empty to manage the default comment.
+    required: false
+    default: ''
+  attach:
+    description: Image or video file paths to attach with gh pr comment, one path per line.
+    required: false
+    default: ''
+  pull-request-number:
+    description: Pull request number to comment on. Defaults to the pull request or issue number of the current event.
+    required: false
+    default: ''
+  repository:
+    description: Repository in owner/name form. Defaults to the current repository.
+    required: false
+    default: ''
+  github-token:
+    description: Token used by the gh CLI. It needs permission to write pull request comments.
+    required: false
+    default: ''
+
+outputs:
+  comment-url:
+    description: URL of the posted comment.
+    value: ${{ steps.comment.outputs.comment-url }}
+
+runs:
+  using: composite
+  steps:
+    - name: Comment on pull request
+      id: comment
+      shell: bash
+      env:
+        MESSAGE: ${{ inputs.message }}
+        MESSAGE_FILE: ${{ inputs.message-file }}
+        COMMENT_KEY: ${{ inputs.comment-key }}
+        ATTACH: ${{ inputs.attach }}
+        PR_NUMBER: ${{ inputs.pull-request-number || github.event.pull_request.number || github.event.issue.number }}
+        REPOSITORY: ${{ inputs.repository || github.repository }}
+        GH_TOKEN: ${{ inputs.github-token || github.token }}
+      run: bash "${{ github.action_path }}/comment.sh"
